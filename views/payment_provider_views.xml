@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Easypaisa Payment Provider Form View -->
+    <record id="payment_provider_form_easypaisa" model="ir.ui.view">
+        <field name="name">payment.provider.form.easypaisa</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='provider_credentials']" position="after">
+                <group name="easypaisa_credentials" string="Easypaisa Configuration" 
+                       invisible="code != 'easypaisa'">
+                    <field name="easypaisa_merchant_id" 
+                           password="True"
+                           required="code == 'easypaisa' and state != 'disabled'"/>
+                    <field name="easypaisa_store_id" 
+                           required="code == 'easypaisa' and state != 'disabled'"/>
+                    <field name="easypaisa_secret_key" 
+                           password="True"
+                           required="code == 'easypaisa' and state != 'disabled'"/>
+                    <field name="easypaisa_api_url"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add help text for Easypaisa configuration -->
+    <record id="payment_provider_form_easypaisa_help" model="ir.ui.view">
+        <field name="name">payment.provider.form.easypaisa.help</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment_method_restaurant.payment_provider_form_easypaisa"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='easypaisa_credentials']" position="before">
+                <div class="alert alert-info" invisible="code != 'easypaisa'">
+                    <h4>Easypaisa Configuration</h4>
+                    <p>
+                        To configure Easypaisa payment gateway, you need to:
+                    </p>
+                    <ol>
+                        <li>Contact Easypaisa to get your Merchant ID and Store ID</li>
+                        <li>Get your Secret Key for API authentication</li>
+                        <li>Configure the API URL (use sandbox URL for testing)</li>
+                    </ol>
+                    <p>
+                        <strong>Test Mode URLs:</strong><br/>
+                        API URL: https://sandbox.easypaisa.com.pk/easypay/Index.jsf
+                    </p>
+                    <p>
+                        <strong>Production URLs:</strong><br/>
+                        API URL: https://easypaisa.com.pk/easypay/Index.jsf
+                    </p>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

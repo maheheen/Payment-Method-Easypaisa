@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Easypaisa Payment Form Template -->
+    <template id="easypaisa_form" name="Easypaisa Payment Form">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="text-center mb-3">
+                            <img src="/payment_method_restaurant/static/src/img/easypaisa_logo.png" 
+                                 alt="Easypaisa" 
+                                 class="img-fluid" 
+                                 style="max-height: 50px;"
+                                 onerror="this.style.display='none'"/>
+                            <h4 class="mt-2">Easypaisa Payment</h4>
+                        </div>
+                        
+                        <form name="easypaisa_payment_form" 
+                              t-att-action="api_url" 
+                              method="post" 
+                              target="_self"
+                              class="o_payment_form">
+                            
+                            <!-- Hidden form fields -->
+                            <input type="hidden" name="merchantId" t-att-value="merchant_id"/>
+                            <input type="hidden" name="storeId" t-att-value="store_id"/>
+                            <input type="hidden" name="amount" t-att-value="amount"/>
+                            <input type="hidden" name="transactionId" t-att-value="reference"/>
+                            <input type="hidden" name="returnUrl" t-att-value="return_url"/>
+                            <input type="hidden" name="callbackUrl" t-att-value="callback_url"/>
+                            <input type="hidden" name="currency" t-att-value="currency or 'PKR'"/>
+                            <input type="hidden" name="description" t-att-value="description"/>
+                            <input type="hidden" name="customerName" t-att-value="partner_name"/>
+                            <input type="hidden" name="customerEmail" t-att-value="partner_email"/>
+                            <input type="hidden" name="customerPhone" t-att-value="partner_phone"/>
+                            
+                            <!-- Payment Summary -->
+                            <div class="alert alert-info">
+                                <h5>Payment Details</h5>
+                                <p><strong>Amount:</strong> PKR <span t-esc="amount"/></p>
+                                <p><strong>Order:</strong> <span t-esc="reference"/></p>
+                                <p><strong>Customer:</strong> <span t-esc="partner_name"/></p>
+                            </div>
+                            
+                            <!-- Payment Instructions -->
+                            <div class="alert alert-warning">
+                                <h6><i class="fa fa-info-circle"/> Payment Instructions</h6>
+                                <ul class="mb-0">
+                                    <li>You will be redirected to Easypaisa payment gateway</li>
+                                    <li>Complete the payment using your Easypaisa account or mobile wallet</li>
+                                    <li>You will be redirected back after payment completion</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="text-center">
+                                <button type="submit" 
+                                        class="btn btn-primary btn-lg o_payment_submit_button">
+                                    <i class="fa fa-credit-card"/> Pay with Easypaisa
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Payment Status Template -->
+    <template id="easypaisa_payment_status" name="Easypaisa Payment Status">
+        <div class="container mt-3">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <t t-if="tx_state == 'done'">
+                                <div class="alert alert-success">
+                                    <i class="fa fa-check-circle fa-3x text-success mb-3"/>
+                                    <h3>Payment Successful!</h3>
+                                    <p>Your Easypaisa payment has been processed successfully.</p>
+                                    <p><strong>Transaction ID:</strong> <span t-esc="tx_reference"/></p>
+                                </div>
+                            </t>
+                            
+                            <t t-if="tx_state == 'error'">
+                                <div class="alert alert-danger">
+                                    <i class="fa fa-times-circle fa-3x text-danger mb-3"/>
+                                    <h3>Payment Failed</h3>
+                                    <p>Your Easypaisa payment could not be processed.</p>
+                                    <p t-if="tx_state_message">
+                                        <strong>Reason:</strong> <span t-esc="tx_state_message"/>
+                                    </p>
+                                </div>
+                            </t>
+                            
+                            <t t-if="tx_state == 'pending'">
+                                <div class="alert alert-warning">
+                                    <i class="fa fa-clock-o fa-3x text-warning mb-3"/>
+                                    <h3>Payment Pending</h3>
+                                    <p>Your Easypaisa payment is being processed.</p>
+                                    <p>Please wait for confirmation.</p>
+                                </div>
+                            </t>
+                            
+                            <div class="mt-4">
+                                <a href="/shop" class="btn btn-primary">Continue Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+</odoo>
